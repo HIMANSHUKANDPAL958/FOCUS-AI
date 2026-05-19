@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOCUS AI — The AI Agent That Protects Your Deep Work 24/7</title>
+  <meta name="description" content="FOCUS AI is the only AI focus agent that integrates with every app on iOS and Android to block distractions and protect your deep work.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* DESIGN SYSTEM TOKENS */
+    :root {
+      --bg-primary: #0A0A0F;
+      --bg-surface: #13131A;
+      --bg-card: #1C1C28;
+      --accent-indigo: #5C3BFF;
+      --accent-mint: #00FFB2;
+      --text-primary: #FFFFFF;
+      --text-secondary: #9B9BB4;
+      --text-muted: #5B5B72;
+      --border: rgba(255, 255, 255, 0.08);
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+    }
+
+    /* RESET & BASE */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-heading); }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    nav.scrolled {
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo-mark {
+      color: var(--accent-mint);
+      text-shadow: 0 0 10px rgba(0, 255, 178, 0.5);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .btn-primary {
+      background: var(--accent-mint);
+      color: var(--bg-primary);
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-family: var(--font-heading);
+      transition: box-shadow 0.3s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 20px rgba(0, 255, 178, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      overflow: hidden;
+    }
+    #particle-canvas {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0;
+      opacity: 0.6;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 600px;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .btn-outline {
+      border: 1px solid var(--text-primary);
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+    }
+    .trust-bar {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* HERO MOCKUP ANIMATION */
+    .hero-mockup {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 320px;
+      height: 650px;
+      background: var(--bg-surface);
+      border-radius: 40px;
+      border: 8px solid #222;
+      z-index: 10;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 40px rgba(92, 59, 255, 0.2);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .focus-ring {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid var(--accent-mint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      box-shadow: 0 0 30px rgba(0, 255, 178, 0.2);
+      animation: pulse 2s infinite alternate;
+    }
+    @keyframes pulse {
+      from { box-shadow: 0 0 10px rgba(0, 255, 178, 0.2); }
+      to { box-shadow: 0 0 40px rgba(0, 255, 178, 0.6); }
+    }
+    .mockup-text {
+      margin-top: 2rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    /* SCROLL ARROW */
+    .scroll-arrow {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+      color: var(--text-muted);
+      z-index: 10;
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+      40% { transform: translateY(-10px) translateX(-50%); }
+      60% { transform: translateY(-5px) translateX(-50%); }
+    }
+
+    /* STATS BAR */
+    .stats-section {
+      background: var(--bg-surface);
+      padding: 4rem 5%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .stat-card h3 {
+      font-size: 2.5rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .stat-card p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    /* MARQUEE */
+    .marquee-container {
+      padding: 3rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      background: var(--bg-primary);
+    }
+    .marquee-title {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: scroll 30s linear infinite;
+    }
+    .marquee-track span {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 0 2rem;
+      opacity: 0.5;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      padding: 6rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .test-card {
+      background: var(--bg-surface);
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+    }
+    .stars { color: var(--accent-mint); margin-bottom: 1rem; }
+    .quote { font-size: 1.125rem; margin-bottom: 1.5rem; font-style: italic; }
+    .author { display: flex; align-items: center; gap: 1rem; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-indigo); }
+    .author-info h4 { font-size: 1rem; }
+    .author-info p { font-size: 0.875rem; color: var(--text-muted); }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .hero-mockup { display: none; }
+      .hero-content { max-width: 100%; text-align: center; }
+      .hero-ctas { justify-content: center; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .test-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; } /* Add hamburger logic here later */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="logo">
+      <span class="logo-mark">F●</span> FOCUS AI
+    </div>
+    <ul class="nav-links">
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#integrations">Integrations</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#blog">Blog</a></li>
+    </ul>
+    <a href="#signup" class="btn-primary">Start Free — No Credit Card</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <canvas id="particle-canvas"></canvas>
+    <div class="hero-content">
+      <h1 id="hero-headline">Your AI Focus Agent.<br>Always On.<br>Never Distracted.</h1>
+      <p>FOCUS AI integrates with 500,000+ apps on iOS and Android to eliminate notifications, block distractions, and protect your deep work — 24 hours a day, 365 days a year.</p>
+      
+      <div class="hero-ctas">
+        <a href="#ios" class="btn-outline">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.17 2.31-.91 3.55-.83 1.76.04 3.09.78 4.02 2.06-3.41 1.95-2.82 6.55.59 8.01-.73 1.34-1.63 2.65-3.24 2.93zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.35 2.45-1.92 4.39-3.74 4.25z"/></svg>
+          Download for iOS
+        </a>
+        <a href="#android" class="btn-outline">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341l2.584-4.476a.375.375 0 00-.512-.513L15.12 12.93a11.127 11.127 0 00-3.12-1.398V6.375c0-.207-.168-.375-.375-.375h-1.5c-.207 0-.375.168-.375.375v5.157a11.127 11.127 0 00-3.12 1.398l-4.475-2.583a.375.375 0 00-.513.513l2.584 4.476A11.11 11.11 0 003.375 18h17.25a11.11 11.11 0 00-.848-2.659zM7.5 16.5A1.125 1.125 0 118.625 15.375 1.125 1.125 0 017.5 16.5zm9 0A1.125 1.125 0 1117.625 15.375 1.125 1.125 0 0116.5 16.5z"/></svg>
+          Download for Android
+        </a>
+      </div>
+      <div class="trust-bar">
+        10,000+ teams · 4.9★ App Store · 4.8★ Play Store · SOC 2 Certified
+      </div>
+    </div>
+
+    <div class="hero-mockup">
+      <div class="focus-ring">87</div>
+      <div class="mockup-text">
+        <strong>Deep Work Active</strong><br>
+        14 Apps Blocked • 2h 34m Saved
+      </div>
+    </div>
+
+    <div class="scroll-arrow">↓</div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3 class="counter" data-target="2.4">0</h3>
+        <p>Million+ Hours Saved</p>
+      </div>
+      <div class="stat-card">
+        <h3 class="counter" data-target="500">0</h3>
+        <p>Thousand+ Apps Integrated</p>
+      </div>
+      <div class="stat-card">
+        <h3 class="counter" data-target="98.7">0</h3>
+        <p>% Uptime — 24/7/365</p>
+      </div>
+      <div class="stat-card">
+        <h3 class="counter" data-target="10">0</h3>
+        <p>Thousand+ Teams Trust Us</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO MARQUEE -->
+  <section class="marquee-container">
+    <div class="marquee-title">FOCUS AI works with — and against — every app you use</div>
+    <div class="marquee-track">
+      <span>NOTION</span> • <span>SLACK</span> • <span>FIGMA</span> • <span>ASANA</span> • <span>LINEAR</span> • <span>GITHUB</span> • <span>ZOOM</span> • <span>INSTAGRAM</span> • <span>TIKTOK</span> • <span>WHATSAPP</span>
+      <!-- Duplicate for seamless loop -->
+      <span>NOTION</span> • <span>SLACK</span> • <span>FIGMA</span> • <span>ASANA</span> • <span>LINEAR</span> • <span>GITHUB</span> • <span>ZOOM</span> • <span>INSTAGRAM</span> • <span>TIKTOK</span> • <span>WHATSAPP</span>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Our team's deep work hours doubled in 30 days. FOCUS AI just handles it — we stopped arguing about phone policies."</p>
+        <div class="author">
+          <div class="avatar"></div>
+          <div class="author-info">
+            <h4>Priya S.</h4>
+            <p>CTO @ Moonbeam Labs</p>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I wrote my entire dissertation in 6 weeks. No willpower needed — the AI just blocks everything until I'm done."</p>
+        <div class="author">
+          <div class="avatar"></div>
+          <div class="author-info">
+            <h4>James O.</h4>
+            <p>PhD Student, Oxford</p>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"We integrated FOCUS AI into 400 employee devices via MDM. Setup took 15 minutes. ROI was immediate."</p>
+        <div class="author">
+          <div class="avatar"></div>
+          <div class="author-info">
+            <h4>Dana K.</h4>
+            <p>Head of Productivity, Accenture</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Sticky Nav Logic
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Stats Counter Animation (Intersection Observer)
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+
+    const animateCounters = (entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = +counter.getAttribute('data-target');
+          const isDecimal = target % 1 !== 0;
+
+          const updateCount = () => {
+            const tmp = +counter.innerText;
+            const inc = target / speed;
+
+            if (tmp < target) {
+              counter.innerText = isDecimal ? (tmp + inc).toFixed(1) : Math.ceil(tmp + inc);
+              setTimeout(updateCount, 10);
+            } else {
+              counter.innerText = target + (counter.parentElement.innerText.includes('Million') ? 'M' : counter.parentElement.innerText.includes('%') ? '%' : 'K');
+            }
+          };
+          updateCount();
+          observer.unobserve(counter);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(animateCounters, { threshold: 0.5 });
+    counters.forEach(counter => observer.observe(counter));
+
+    // Deep Space Particle Canvas
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particlesArray;
+
+    class Particle {
+      constructor(x, y, directionX, directionY, size, color) {
+        this.x = x;
+        this.y = y;
+        this.directionX = directionX;
+        this.directionY = directionY;
+        this.size = size;
+        this.color = color;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+      update() {
+        if (this.x > canvas.width || this.x < 0) { this.directionX = -this.directionX; }
+        if (this.y > canvas.height || this.y < 0) { this.directionY = -this.directionY; }
+        this.x += this.directionX;
+        this.y += this.directionY;
+        this.draw();
+      }
+    }
+
+    function init() {
+      particlesArray = [];
+      let numberOfParticles = (canvas.height * canvas.width) / 9000;
+      for (let i = 0; i < numberOfParticles; i++) {
+        let size = (Math.random() * 2) + 1;
+        let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+        let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+        let directionX = (Math.random() * 0.5) - 0.25;
+        let directionY = (Math.random() * 0.5) - 0.25;
+        let color = '#5C3BFF';
+        particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = 0; i < particlesArray.length; i++) {
+        particlesArray[i].update();
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      init();
+    });
+
+    init();
+    animate();
+  </script>
+</body>
+</html>
